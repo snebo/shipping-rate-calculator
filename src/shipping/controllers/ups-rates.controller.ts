@@ -5,16 +5,19 @@ import {
   UseFilters,
   ValidationPipe,
 } from '@nestjs/common';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CarrierRegistry } from '../carriers/carrier.registry';
 import { RateRequestDto } from '../dto/rate-request.dto';
 import { CarrierExceptionFilter } from '../errors/carrier-exception.filter';
 import { RateRequest } from '../domain/rate-request';
 
+@ApiTags('rates')
 @Controller('ups')
 @UseFilters(new CarrierExceptionFilter())
 export class UpsRatesController {
   constructor(private readonly registry: CarrierRegistry) {}
 
+  @ApiOperation({ summary: 'Get UPS rate quotes for one or more parcels' })
   @Post('ups_rates')
   async getUpsRates(
     @Body(new ValidationPipe({ whitelist: true, transform: true }))

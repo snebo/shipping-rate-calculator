@@ -7,6 +7,21 @@ This repository currently implements **UPS Rate Shopping** (rating) and is desig
 - Additional carriers (FedEx, USPS, DHL, etc.)
 - Additional operations (labels, purchases, tracking, address validation, etc.)
 
+## Try it with no UPS account
+
+```bash
+npm install
+cp .env.example .env   # UPS_MOCK=true
+npm run start:dev
+```
+
+Open http://localhost:3000/api, pick `POST /ups/ups_rates`, choose **Try it out**
+and **Execute**. The mock's prices are invented, not UPS tariffs.
+
+To call UPS, set `UPS_MOCK=false` and fill in the UPS settings in `.env`.
+
+`render.yaml` deploys this demo on Render: New → Blueprint → pick this repository.
+
 > This project does **not** require working UPS keys or live carrier calls to run tests.  
 > All external calls are mocked in integration tests.
 
