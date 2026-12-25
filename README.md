@@ -7,6 +7,10 @@ This repository currently implements **UPS Rate Shopping** (rating) and is desig
 - Additional carriers (FedEx, USPS, DHL, etc.)
 - Additional operations (labels, purchases, tracking, address validation, etc.)
 
+**Live demo:** [API docs (Swagger)](https://shipping-rate-calculator-g2b5.onrender.com/api). Open `POST /ups/ups_rates`,
+choose **Try it out**, then **Execute**. Prices are invented. It sleeps when
+idle, so the first request can take a minute.
+
 ## Try it with no UPS account
 
 ```bash
