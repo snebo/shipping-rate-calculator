@@ -1,0 +1,14 @@
+# Demo deployment with invented rates: no UPS account, database or secrets.
+services:
+  - type: web
+    name: shipping-rate-calculator
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: UPS_MOCK
+        value: 'true'
